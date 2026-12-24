@@ -38,6 +38,11 @@ jobs:
       - name: Build Hook DLL
         run: cargo build --release --target x86_64-pc-windows-msvc -p sluhk
 
+      # the cached target folder keeps files that were deleted since, and the app refuses to start with extra ones
+      - name: Clear static files of earlier builds
+        shell: pwsh
+        run: Remove-Item -Recurse -Force "target/x86_64-pc-windows-msvc/release/static" -ErrorAction SilentlyContinue; exit 0
+
       - name: Build Rustop binary
         run: npx tauri build --ci --verbose --no-bundle --target x86_64-pc-windows-msvc
 
@@ -53,6 +58,14 @@ jobs:
           Copy-Item "target/x86_64-pc-windows-msvc/release/*.dll" $stage/
           Copy-Item "target/x86_64-pc-windows-msvc/release/SHA256SUMS*" $stage/
           Copy-Item -Recurse "target/x86_64-pc-windows-msvc/release/static" "$stage/static"
+          # same check as the app does at startup
+          $listed = Get-Content "$stage/SHA256SUMS" | Where-Object { $_ } | Sort-Object
+          $found = Get-ChildItem -Recurse -File "$stage/static" | ForEach-Object {
+            $path = [IO.Path]::GetRelativePath((Resolve-Path $stage), $_.FullName).Replace("\", "/")
+            "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $path"
+          } | Sort-Object
+          $diff = Compare-Object $listed $found
+          if ($diff) { $diff | Out-String | Write-Host; throw "The portable files do not match SHA256SUMS" }
           Compress-Archive -Path "$stage/*" -DestinationPath "Rustop-windows-x64-portable.zip" -Force
 
       - name: Name the installer after the fork
