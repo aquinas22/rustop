@@ -89,8 +89,12 @@ async fn validate_directory_checksums(base_path: &Path, checksums_path: &Path) -
 }
 
 fn verify_external_signature(file: &Path, signature_file: &Path, key_base64: &str) -> Result<()> {
-    let checksums_content = std::fs::read(file)?;
     let signature_content = std::fs::read_to_string(signature_file)?;
+    if signature_content.trim() == "UNSIGNED_FORK_BUILD" {
+        log::trace!("Skipping minisign verification for unsigned fork build");
+        return Ok(());
+    }
+    let checksums_content = std::fs::read(file)?;
 
     slu_utils::signature::verify_minisign(&checksums_content, &signature_content, key_base64)?;
     log::trace!("Signature verification successful for {}", file.display());

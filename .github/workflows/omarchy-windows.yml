@@ -51,6 +51,7 @@ jobs:
           New-Item -ItemType Directory -Force -Path $stage | Out-Null
           Copy-Item "target/x86_64-pc-windows-msvc/release/*.exe" $stage/
           Copy-Item "target/x86_64-pc-windows-msvc/release/*.dll" $stage/
+          Copy-Item "target/x86_64-pc-windows-msvc/release/SHA256SUMS*" $stage/
           Copy-Item -Recurse "target/x86_64-pc-windows-msvc/release/static" "$stage/static"
           Compress-Archive -Path "$stage/*" -DestinationPath "Seelen-Omarchy-windows-x64-portable.zip" -Force
 
