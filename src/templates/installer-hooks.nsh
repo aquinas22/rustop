@@ -1,3 +1,27 @@
+; Seelen UI, and the first builds of this fork (which had its name), share the settings folder, the service and the
+; keyboard hook with Rustop: both can't be installed at once. Its uninstaller keeps the settings in passive mode (/P).
+!macro REPLACE_SEELEN_UI
+  ReadRegStr $R7 SHCTX "Software\Seelen\Seelen UI" ""
+  ReadRegStr $R8 SHCTX "Software\Microsoft\Windows\CurrentVersion\Uninstall\Seelen UI" "UninstallString"
+  ${If} $R7 != ""
+  ${AndIf} $R8 != ""
+  ${AndIf} $R7 != $INSTDIR
+    MessageBox MB_OKCANCEL|MB_ICONINFORMATION "Rustop takes the place of Seelen UI, which will be uninstalled now. Your settings are kept." /SD IDOK IDOK +2
+      Abort
+    DetailPrint 'Uninstalling Seelen UI...'
+    ClearErrors
+    ExecWait '$R8 /P _?=$R7' $0
+    ${If} ${Errors}
+    ${OrIf} $0 <> 0
+      MessageBox MB_OK|MB_ICONEXCLAMATION "Seelen UI could not be uninstalled. Remove it in Windows Settings, then run this installer again." /SD IDOK
+      Abort
+    ${EndIf}
+    ; with `_?=` it runs in place, so it can't delete itself
+    Delete "$R7\uninstall.exe"
+    RMDir "$R7"
+  ${EndIf}
+!macroend
+
 !macro NSIS_HOOK_PREINSTALL
   StrCpy $1 "taskkill.exe /F /T /IM slu-service.exe"
   DetailPrint 'Exec: $1'
@@ -8,6 +32,8 @@
   DetailPrint 'Exec: $1'
   nsExec::Exec $1
   Pop $0
+
+  !insertmacro REPLACE_SEELEN_UI
 
   ; Clean static folder to remove assets from previous versions
   DetailPrint 'Cleaning static folder from previous installation...'

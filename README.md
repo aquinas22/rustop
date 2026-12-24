@@ -1,12 +1,13 @@
-# Seelen Omarchy
+# Rustop
 
-A fork of [Seelen UI](https://github.com/eythaann/Seelen-UI) 2.9.0 with tiling windows on from the start, a floating bar
-in three islands and Tokyo Night colors. Not made or supported by the Seelen UI authors; the source is this repository,
-under the same AGPL-3.0 license.
+Rustop is a fork of [Seelen UI](https://github.com/eythaann/Seelen-UI) 2.9.0 with tiling windows on from the start, a
+floating bar in three islands and Tokyo Night colors. Not made or supported by the Seelen UI authors; the source is this
+repository, under the same AGPL-3.0 license.
 
-**Install:** get the files from [Releases](https://github.com/aquinas22/seelen-omarchy/releases/tag/omarchy-latest),
-then run `Seelen-Omarchy-windows-x64-setup.exe`, or unpack the portable zip. It takes the place of Seelen UI if that is
-installed, and keeps its settings. The programs are not signed, so Windows asks before the first run.
+**Install:** get the files from [Releases](https://github.com/aquinas22/rustop/releases/tag/rustop-latest), then run
+`Rustop-windows-x64-setup.exe`, or unpack the portable zip. If Seelen UI (or Seelen Omarchy, the first name of this
+fork) is installed, the installer removes it and keeps its settings; uninstall one from the Microsoft Store or Steam
+yourself first. The programs are not signed, so Windows asks before the first run.
 
 **Already using Seelen UI?** Your settings win over the new defaults: pick the Omarchy theme and turn on the window
 manager in Settings, then right-click the bar → Modules → Restore.
@@ -29,7 +30,7 @@ All but the system ones can be changed in Settings → Shortcuts.
 original over this fork. New versions appear under Releases.
 
 **Where the changes are:** the theme in `src/static/themes/omarchy`, defaults in `libs/core/src/state/settings/mod.rs`,
-app keys in `src/background/cli/launch.rs`, and the build in `.github/workflows/omarchy-windows.yml`.
+app keys in `src/background/cli/launch.rs`, and the build in `.github/workflows/rustop-windows.yml`.
 
 The original README follows.
 

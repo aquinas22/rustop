@@ -68,7 +68,7 @@ export function Information() {
       </div>
 
       <SettingsGroup>
-        <SettingsSubGroup label="Seelen Omarchy (fork of Seelen UI)">
+        <SettingsSubGroup label="Rustop (fork of Seelen UI)">
           <SettingsOption
             label={t("extras.version")}
             description={isFixed ? t("extras.version_fixed") : false}

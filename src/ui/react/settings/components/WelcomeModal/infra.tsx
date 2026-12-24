@@ -9,6 +9,9 @@ import { Icon } from "libs/ui/react/components/Icon";
 import { cx } from "libs/ui/react/utils/styling";
 import { persistentSignal } from "libs/ui/react/utils/PersistentSignal";
 
+// The store page is the one of the original Seelen UI, reviews of this fork don't belong there.
+const ASKS_FOR_REVIEWS: boolean = false;
+
 const REVIEW_URL = "ms-windows-store://review/?ProductId=9P67C2D4T9FB&mode=mini";
 const ONE_WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -24,7 +27,7 @@ const DEFAULT_STATE = WelcomeStateSchema.parse({});
 const ReviewState = await persistentSignal("welcomeModal", DEFAULT_STATE, WelcomeStateSchema);
 
 function shouldShowReviewModal(state: WelcomeState): boolean {
-  if (state.alreadyReviewed) {
+  if (!ASKS_FOR_REVIEWS || state.alreadyReviewed) {
     return false;
   }
 
@@ -78,9 +81,11 @@ export const WelcomeModal = () => {
         title={`🎉 ${t("welcome.title")} 🥳`}
         footer={
           <Flex justify="flex-end" gap="1rem">
-            <Button type="link" onClick={openReviewAndMark}>
-              {t("welcome.give_a_review")} 😉
-            </Button>
+            {ASKS_FOR_REVIEWS && (
+              <Button type="link" onClick={openReviewAndMark}>
+                {t("welcome.give_a_review")} 😉
+              </Button>
+            )}
             <Button
               type="primary"
               onClick={() => {
@@ -93,8 +98,12 @@ export const WelcomeModal = () => {
         }
       >
         <p>{t("welcome.message")}</p>
-        <br />
-        <p>{t("welcome.review")}</p>
+        {ASKS_FOR_REVIEWS && (
+          <>
+            <br />
+            <p>{t("welcome.review")}</p>
+          </>
+        )}
         <br />
       </Modal>
 
