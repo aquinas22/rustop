@@ -204,6 +204,26 @@ pub fn system_shortcut_declarations() -> Vec<SystemShortcutDeclaration> {
         });
     }
 
+    // ---- Everyday apps (user-configurable) ----
+    decls.push(decl!(
+        "launch-terminal",
+        "t:shortcuts.labels.launch_terminal",
+        cmd!["launch", "terminal"],
+        cmd!["Win", "Return"]
+    ));
+    decls.push(decl!(
+        "launch-files",
+        "t:shortcuts.labels.launch_files",
+        cmd!["launch", "files"],
+        cmd!["Win", "E"]
+    ));
+    decls.push(decl!(
+        "launch-tasks",
+        "t:shortcuts.labels.launch_tasks",
+        cmd!["launch", "tasks"],
+        cmd!["Win", "Shift", "T"]
+    ));
+
     // ---- Misc (readonly) ----
     decls.push(decl!(
         "service-force-restart",
@@ -311,4 +331,16 @@ pub fn resolve_shortcuts(
     };
 
     (resolved, has_conflicts)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn default_keys_of_system_shortcuts_are_unique() {
+        let (resolved, has_conflicts) = resolve_shortcuts(&Settings::default(), &[]);
+        assert!(!resolved.is_empty());
+        assert!(!has_conflicts);
+    }
 }

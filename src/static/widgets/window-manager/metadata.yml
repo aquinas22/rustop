@@ -26,6 +26,11 @@ shortcuts:
     label: !extend i18n/shortcuts/wm-toggle-float.yml
     defaultKeys: ["Win", "F"]
 
+  - id: wm-close
+    command: ["wm", "close"]
+    label: !extend i18n/shortcuts/wm-close.yml
+    defaultKeys: ["Win", "W"]
+
   - id: wm-toggle-monocle
     command: ["wm", "toggle-monocle"]
     label: !extend i18n/shortcuts/wm-toggle-monocle.yml

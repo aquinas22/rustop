@@ -1,0 +1,4 @@
+.flyout {
+  border: 1px solid var(--omarchy-line);
+  font-family: var(--omarchy-mono);
+}

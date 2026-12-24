@@ -13,13 +13,19 @@ return Group({
       content: idx + 1,
       style: {
         fontWeight: 600,
-        color: isActive ? "var(--system-accent-color)" : "currentColor",
+        height: "calc(var(--config-item-size) + 2px)",
+        minWidth: "calc(var(--config-item-size) + 2px)",
+        padding: "0 0.25rem",
+        borderRadius: "calc(var(--config-item-size) * 0.3)",
+        backgroundColor: isActive ? "var(--slu-std-ui-color)" : "transparent",
+        color: isActive ? "var(--slu-std-ui-fg-color)" : "currentColor",
       },
       onClick: `invoke(SeelenCommand.SwitchWorkspace, { workspaceId: '${w.id}' })`,
     });
   }),
   style: {
     display: "flex",
+    alignItems: "center",
     gap: "0.25rem",
     padding: "0 var(--item-padding)",
   },

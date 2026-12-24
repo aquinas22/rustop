@@ -55,6 +55,8 @@ export function Shortcuts() {
         />
       </SettingsGroup>
 
+      <SettingsGroup>{groups.system.launch.map(mapEntry)}</SettingsGroup>
+
       {/* Virtual Desktop */}
       <SettingsGroup>
         <SettingsSubGroup label={t("header.labels.virtual_desk")}>

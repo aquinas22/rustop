@@ -135,6 +135,12 @@ fn process_wm_command(cmd: WmCommand) -> Result<()> {
         WmCommand::MoveToMonitor { side } => {
             process_move_to_monitor(&foreground, side)?;
         }
+        WmCommand::Close => {
+            // the desktop, the bars and the like can be focused too, never close those
+            if foreground.is_interactable_and_not_hidden() {
+                foreground.close()?;
+            }
+        }
         WmCommand::CycleStack { way } => {
             WM_STATE.lock().cycle_stack(&foreground, way)?;
         }

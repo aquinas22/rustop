@@ -45,6 +45,8 @@ pub enum AppCommand {
     TaskSwitcher(TaskSwitcherClient),
     Wallpaper(WallpaperCli),
     Event(EventCli),
+    /// Opens one of the everyday apps.
+    Launch(LaunchCli),
     /// Toggle the global shortcuts pause state
     ToggleShortcutsPause,
     /// Gracefully closes Seelen UI.
@@ -61,6 +63,25 @@ impl SluCliCommand for AppCommand {
             _ => CommandExecutionMode::MainInstance,
         }
     }
+}
+
+// ===== Launch =====
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+pub enum LaunchTarget {
+    /// ScholasTTY, or Windows Terminal.
+    Terminal,
+    /// ScholastiCommander, or the file explorer.
+    Files,
+    /// Rustytask, or the task manager.
+    Tasks,
+}
+
+/// Opens one of the everyday apps: the one of the Scholastic suite when it is installed, the one
+/// of Windows otherwise.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, clap::Args)]
+pub struct LaunchCli {
+    pub target: LaunchTarget,
 }
 
 // ===== Debugger =====
@@ -365,6 +386,8 @@ pub enum WmCommand {
     ToggleFloat,
     /// Toggles workspace layout mode to monocle (single stack)
     ToggleMonocle,
+    /// Asks the focused window to close.
+    Close,
     /// Cycles the foregrounf node if it is a stack
     CycleStack { way: StepWay },
     /// Focuses the window in the specified position.

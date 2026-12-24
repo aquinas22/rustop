@@ -1,74 +1,34 @@
-/* Omarchy floating 3-island Waybar-style top bar */
+/* Three floating islands instead of one continuous bar */
 .ft-bar {
   background-color: transparent;
-  padding: 0;
-  gap: 8px;
+  /* the side padding of the bar is structural (not in a layer); islands line up with the tiled windows instead */
+  padding-inline: 0 !important;
 }
 
-.ft-bar-left,
-.ft-bar-center,
-.ft-bar-right {
-  background-color: var(--omarchy-bg, rgba(20, 21, 30, 0.86));
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--omarchy-border, rgba(205, 214, 244, 0.11));
-  border-radius: 10px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
-  padding: 0 8px;
-  gap: 4px;
-  color: var(--omarchy-fg, #e2e8f6);
-}
-
-.ft-bar-left {
-  justify-self: start;
+.ft-bar-container {
+  background-color: oklch(from var(--slu-std-bg-color) l c h / 0.94);
+  border: 1px solid var(--omarchy-line);
+  border-radius: calc((var(--config-item-size) + var(--config-padding)) * 0.4);
+  padding-inline: calc(var(--config-padding) * 0.75) !important;
   max-width: 100%;
-}
 
-.ft-bar-center {
-  justify-self: center;
-  padding: 0 12px;
-}
-
-.ft-bar-right {
-  justify-self: end;
-  max-width: 100%;
-}
-
-.ft-bar-item {
-  border-radius: 7px;
-  padding: 0 5px;
-  transition:
-    background-color 140ms ease,
-    color 140ms ease,
-    opacity 180ms ease,
-    scale 180ms ease;
-
-  &.ft-bar-item-clickable:hover {
-    background-color: oklch(from var(--system-accent-color) l c h / 0.18);
-  }
-
-  &.ft-bar-item-clickable:active {
-    background-color: oklch(from var(--system-accent-color) l c h / 0.28);
-  }
-}
-
-.ft-bar-item-content {
-  font-family: var(--omarchy-font, "JetBrains Mono", "Cascadia Code", "Segoe UI", sans-serif);
+  font-family: var(--omarchy-mono);
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.01em;
 
-  button {
-    border-radius: 6px;
-    padding: 0 5px;
-    transition: background-color 120ms ease, color 120ms ease;
-
-    &:hover {
-      background-color: oklch(from var(--system-accent-color) l c h / 0.2);
-    }
+  /* no items, no island */
+  &:not(:has(.ft-bar-item)) {
+    visibility: hidden;
   }
-}
 
-.ft-bar-item-badge {
-  background-color: var(--system-accent-light-color, var(--slu-std-ui-color));
-  color: #11111b;
-  font-weight: 700;
+  &.ft-bar-left {
+    justify-self: start;
+  }
+
+  &.ft-bar-center {
+    justify-self: center;
+  }
+
+  &.ft-bar-right {
+    justify-self: end;
+  }
 }

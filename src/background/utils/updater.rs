@@ -11,7 +11,15 @@ use crate::{
 
 pub static SIGN_PUB_KEY: &str = "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDQ4QjU1RUI0NEM0NzBERUIKUldUckRVZE10RjYxU0lpaERvdklYL05DVlg0Sk9EVngvaEgzZjMvU1NNemJTZXZ1K0dNVXU3ZkQK";
 
+/// The endpoints below serve the original Seelen UI: installing one of those updates would replace
+/// this fork with it. New versions of the fork are installed by hand from its releases page.
+const SELF_UPDATES: bool = false;
+
 pub async fn check_for_updates() -> Result<Option<Update>> {
+    if !SELF_UPDATES {
+        return Ok(None);
+    }
+
     // Only the NSIS installer build self-updates through the Tauri updater: every other
     // distribution (MSIX via the Store, Steam, portable) updates by other means, and a fixed
     // WebView2 runtime can't be carried by the updater. `is_dev` is kept explicit for clarity

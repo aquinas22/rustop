@@ -1,4 +1,5 @@
 mod debugger;
+mod launch;
 mod self_pipe;
 pub mod shortcuts;
 mod svc_pipe;
@@ -101,6 +102,9 @@ pub async fn process_app_command(cmd: AppCommand) -> Result<Option<String>> {
         }
         AppCommand::Event(command) => {
             return crate::season_events::process_cli(command.command);
+        }
+        AppCommand::Launch(command) => {
+            launch::process(command)?;
         }
         AppCommand::ToggleShortcutsPause => {
             shortcuts::toggle_pause()?;

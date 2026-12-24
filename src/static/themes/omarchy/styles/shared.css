@@ -1,27 +1,60 @@
-/* Omarchy shared dark glass tokens & popovers */
+/*
+ * Omarchy palette: Tokyo Night in dark mode, Tokyo Night Day in light mode.
+ *
+ * Only the neutral scale and a few semantic tokens are replaced. Every widget is drawn from these, so all of them
+ * follow the theme without a rule of their own, in both color schemes. Accents stay the ones chosen in Windows.
+ *
+ * The scale is defined outside of any cascade layer (libs/core/styles/colors.css) and themes live inside one, so
+ * `!important` is the only way to win here.
+ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-gray-25: #13141c !important;
+    --color-gray-50: #1a1b26 !important;
+    --color-gray-75: #20222f !important;
+    --color-gray-100: #262838 !important;
+    --color-gray-200: #343750 !important;
+    --color-gray-300: #444a6b !important;
+    --color-gray-400: #565f89 !important;
+    --color-gray-500: #7f89b0 !important;
+    --color-gray-600: #9aa5ce !important;
+    --color-gray-700: #a9b1d6 !important;
+    --color-gray-800: #b8c1e6 !important;
+    --color-gray-900: #c8d0f0 !important;
+  }
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-gray-25: #f4f5fb !important;
+    --color-gray-50: #e9eaf3 !important;
+    --color-gray-75: #dfe1ed !important;
+    --color-gray-100: #d3d6e6 !important;
+    --color-gray-200: #bcc1d8 !important;
+    --color-gray-300: #a0a7c5 !important;
+    --color-gray-400: #848cb0 !important;
+    --color-gray-500: #5c658c !important;
+    --color-gray-600: #4d5579 !important;
+    --color-gray-700: #3f476b !important;
+    --color-gray-800: #2e3557 !important;
+    --color-gray-900: #1f2542 !important;
+  }
+}
+
 :root {
-  --omarchy-bg: rgba(20, 21, 30, 0.86);
-  --omarchy-bg-solid: #161722;
-  --omarchy-surface: rgba(30, 32, 46, 0.88);
-  --omarchy-surface-hover: rgba(46, 50, 72, 0.92);
-  --omarchy-border: rgba(205, 214, 244, 0.11);
-  --omarchy-border-strong: rgba(205, 214, 244, 0.18);
-  --omarchy-fg: #e2e8f6;
-  --omarchy-fg-muted: #9aa5ce;
-  --omarchy-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
-  --omarchy-font: "JetBrains Mono", "Cascadia Code", "Geist", "Segoe UI", system-ui, sans-serif;
+  --omarchy-line: oklch(from var(--slu-std-fg-color) l c h / 0.14);
+  /* monospace only where the text is short: bars, not popups with a fixed width */
+  --omarchy-mono:
+    "JetBrainsMono Nerd Font",
+    "JetBrains Mono",
+    "CaskaydiaMono Nerd Font",
+    "Cascadia Mono",
+    "Cascadia Code",
+    "Consolas",
+    monospace;
 }
 
-body {
-  font-family: var(--omarchy-font);
-  font-variant-numeric: tabular-nums;
-}
-
+/* surfaces are opaque: blur does not reach the windows behind a widget, so see-through ones only lose contrast */
 .slu-std-popover {
-  background-color: var(--omarchy-bg);
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--omarchy-border);
-  border-radius: 12px;
-  box-shadow: var(--omarchy-shadow);
-  color: var(--omarchy-fg);
+  border: 1px solid var(--omarchy-line);
 }

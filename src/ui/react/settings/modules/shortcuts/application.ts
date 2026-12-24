@@ -112,6 +112,7 @@ export interface ShortcutGroups {
     vdSwitch: ShortcutEntry[];
     vdMove: ShortcutEntry[];
     vdSend: ShortcutEntry[];
+    launch: ShortcutEntry[];
     misc: ShortcutEntry[];
   };
 }
@@ -148,12 +149,14 @@ export const shortcutGroups = computed((): ShortcutGroups => {
     vdSwitch: systemEntries.filter((e) => e.id.startsWith("vd-switch-to-")),
     vdSend: systemEntries.filter((e) => e.id.startsWith("vd-send-to-")),
     vdMove: systemEntries.filter((e) => e.id.startsWith("vd-move-to-")),
+    launch: systemEntries.filter((e) => e.id.startsWith("launch-")),
     misc: systemEntries.filter(
       (e) =>
         !vdMainIds.includes(e.id) &&
         !e.id.startsWith("vd-switch-to-") &&
         !e.id.startsWith("vd-move-to-") &&
         !e.id.startsWith("vd-send-to-") &&
+        !e.id.startsWith("launch-") &&
         !e.id.startsWith("weg-launch-"),
     ),
   };

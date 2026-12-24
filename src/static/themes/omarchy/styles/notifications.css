@@ -1,8 +1,0 @@
-/* Omarchy dark glass notifications */
-.notification-card {
-  background-color: var(--omarchy-bg, rgba(20, 21, 30, 0.9));
-  backdrop-filter: blur(18px) saturate(140%);
-  border: 1px solid var(--omarchy-border, rgba(205, 214, 244, 0.12));
-  border-radius: 10px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
-}

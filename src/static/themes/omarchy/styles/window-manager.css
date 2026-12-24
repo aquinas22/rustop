@@ -1,35 +1,22 @@
-/* Omarchy / Hyprland-inspired crisp active window borders and stack bar */
-.wm-leaf {
-  border-radius: 8px;
+/* Hyprland-like borders: the accent marks the focused window, the others stay quiet */
+.wm-leaf.wm-leaf-with-borders {
+  border-color: var(--color-gray-300);
+  transition: border-color 120ms ease-out;
 
-  &.wm-leaf-with-borders {
-    border-style: solid;
-    border-width: var(--config-border-width, 2px);
-    border-color: rgba(205, 214, 244, 0.12);
-    transition: border-color 120ms ease, box-shadow 120ms ease;
-
-    &.wm-leaf-focused {
-      border-color: var(--system-accent-light-color, #89b4fa);
-      box-shadow: 0 0 12px oklch(from var(--system-accent-color) l c h / 0.32);
-    }
+  &.wm-leaf-focused {
+    border-color: var(--slu-std-ui-color);
   }
 }
 
-.wm-stack {
-  .wm-stack-bar {
-    background-color: var(--omarchy-bg, rgba(20, 21, 30, 0.88));
-    backdrop-filter: blur(16px) saturate(140%);
-    border: 1px solid var(--omarchy-border, rgba(205, 214, 244, 0.11));
-    border-radius: 8px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
-    padding: 3px 6px;
-    gap: 4px;
-  }
+.wm-stack .wm-stack-bar {
+  background-color: oklch(from var(--slu-std-bg-color) l c h / 0.94);
+  border: 1px solid var(--omarchy-line);
+  font-family: var(--omarchy-mono);
 }
 
 .wm-reserved {
-  background-color: oklch(from var(--system-accent-color) l c h / 0.24);
-  border: 2px solid var(--system-accent-light-color, #89b4fa);
-  border-radius: 10px;
-  opacity: 0.92;
+  background-color: oklch(from var(--system-accent-color) l c h / 0.3);
+  border: 2px solid var(--slu-std-ui-color);
+  color: var(--slu-std-ui-color);
+  opacity: 1;
 }

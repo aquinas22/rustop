@@ -287,6 +287,9 @@ shortcuts:
     create_new_workspace: Create new Workspace
     create_new_workspace_row: Create New Workspace Row
     destroy_current_workspace: Destroy Current Workspace
+    launch_files: Open Files
+    launch_tasks: Open Task Manager
+    launch_terminal: Open Terminal
     misc_force_quit: Force Quit
     misc_force_restart: Force Restart
     move_to_workspace: Move to Workspace {{0}}

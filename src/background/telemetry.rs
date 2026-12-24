@@ -65,11 +65,19 @@ async fn send_event(install_id: Uuid) {
     }
 }
 
+/// The endpoint belongs to the original project: this fork is not theirs to count, and it doesn't
+/// report anything about its users.
+const TELEMETRY_ENABLED: bool = false;
+
 /// Spawns a background task that sends a `SeelenUIUsage` telemetry event
 /// immediately on startup and then every 10 minutes.
 ///
 /// Errors obtaining the install ID are logged but do not affect the rest of the app.
 pub fn start_telemetry() {
+    if !TELEMETRY_ENABLED {
+        return;
+    }
+
     let install_id = match crate::platform::install_id::get_or_create() {
         Ok(id) => id,
         Err(err) => {

@@ -28,9 +28,8 @@ import { session } from "../../state/session.ts";
 const installInfo = await invoke(SeelenCommand.GetInstallationInformation);
 const isDevMode = installInfo.isDev;
 const isFixed = installInfo.isFixedRuntime;
-// Only the NSIS installer build self-updates through the Tauri updater; every other distribution
-// (MSIX via the Store, Steam, portable) updates by other means.
-const isNsisInstall = installInfo.bundledUsing === "Nsis";
+// This fork never self-updates (see `SELF_UPDATES` on the backend), so there is no channel to choose.
+const selfUpdates = false;
 
 export function Information() {
   const drpc = getDrpc();
@@ -69,7 +68,7 @@ export function Information() {
       </div>
 
       <SettingsGroup>
-        <SettingsSubGroup label="Seelen UI">
+        <SettingsSubGroup label="Seelen Omarchy (fork of Seelen UI)">
           <SettingsOption
             label={t("extras.version")}
             description={isFixed ? t("extras.version_fixed") : false}
@@ -81,7 +80,7 @@ export function Information() {
             }
           />
 
-          {!isFixed && isNsisInstall && (
+          {!isFixed && selfUpdates && (
             <SettingsOption
               label={t("update.channel")}
               action={

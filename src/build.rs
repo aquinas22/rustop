@@ -17,11 +17,7 @@ fn main() {
     if !cfg!(debug_assertions) && std::env::var("TAURI_SIGNING_PRIVATE_KEY").is_ok() {
         sign_sha256sums(&sums_path);
     } else {
-        std::fs::write(
-            sums_path.with_extension("sig"),
-            "UNSIGNED_FORK_BUILD",
-        )
-        .unwrap();
+        std::fs::write(sums_path.with_extension("sig"), "UNSIGNED_FORK_BUILD").unwrap();
     }
 
     tauri_build::build();
