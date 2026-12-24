@@ -1,4 +1,5 @@
 import type {
+  CustomShortcut,
   GenericWidgetSettings,
   ResourceText,
   SluShortcutsSettings,
@@ -90,6 +91,34 @@ export function updateShortcut(entry: ShortcutEntry, keys: string[]) {
   };
 }
 
+function setCustomShortcuts(custom: CustomShortcut[]) {
+  settings.value = { ...settings.value, shortcuts: { ...settings.value.shortcuts, custom } };
+}
+
+export function addCustomShortcut() {
+  setCustomShortcuts([
+    ...settings.value.shortcuts.custom,
+    { id: crypto.randomUUID(), name: "", keys: [], program: "", args: "" },
+  ]);
+}
+
+export function updateCustomShortcut(id: string, changes: Partial<Omit<CustomShortcut, "id">>) {
+  setCustomShortcuts(
+    settings.value.shortcuts.custom.map((it) => (it.id === id ? { ...it, ...changes } : it)),
+  );
+}
+
+export function removeCustomShortcut(id: string) {
+  setCustomShortcuts(settings.value.shortcuts.custom.filter((it) => it.id !== id));
+}
+
+/** Same rule as `CustomShortcut::is_launchable`: links are not programs. */
+export function isLink(program: string): boolean {
+  const value = program.trim();
+  return /^[^:]{2,}:/.test(value) || value.toLowerCase().endsWith(".url");
+}
+
+/** Goes back to the default keys. The shortcuts made by the user are kept. */
 export function resetShortcuts() {
   const byWidget = cloneDeep(settings.value.byWidget);
   for (const value of Object.values(byWidget)) {
@@ -113,6 +142,7 @@ export interface ShortcutGroups {
     vdMove: ShortcutEntry[];
     vdSend: ShortcutEntry[];
     launch: ShortcutEntry[];
+    audio: ShortcutEntry[];
     misc: ShortcutEntry[];
   };
 }
@@ -150,6 +180,7 @@ export const shortcutGroups = computed((): ShortcutGroups => {
     vdSend: systemEntries.filter((e) => e.id.startsWith("vd-send-to-")),
     vdMove: systemEntries.filter((e) => e.id.startsWith("vd-move-to-")),
     launch: systemEntries.filter((e) => e.id.startsWith("launch-")),
+    audio: systemEntries.filter((e) => e.id.startsWith("audio-")),
     misc: systemEntries.filter(
       (e) =>
         !vdMainIds.includes(e.id) &&
@@ -157,6 +188,7 @@ export const shortcutGroups = computed((): ShortcutGroups => {
         !e.id.startsWith("vd-move-to-") &&
         !e.id.startsWith("vd-send-to-") &&
         !e.id.startsWith("launch-") &&
+        !e.id.startsWith("audio-") &&
         !e.id.startsWith("weg-launch-"),
     ),
   };
@@ -172,6 +204,7 @@ export const shortcutsError = computed(() => {
   const allEntries = [
     ...Array.from(groups.byWidget.values()).flatMap((g) => g.entries),
     ...Object.values(groups.system).flat(),
+    ...settings.value.shortcuts.custom,
   ];
 
   for (const entry of allEntries) {

@@ -16,6 +16,7 @@ import { settings } from "../../state/mod";
 
 import { SettingsGroup, SettingsOption, SettingsSubGroup } from "../../components/SettingsBox/index.tsx";
 import { Note } from "../../components/Note/index.tsx";
+import { CustomShortcuts } from "./CustomShortcuts.tsx";
 import { ResourceText } from "libs/ui/react/components/ResourceText/index.tsx";
 import { isWidgetEnabled } from "../resources/Widget/application.ts";
 import Compact from "antd/es/space/Compact";
@@ -55,7 +56,11 @@ export function Shortcuts() {
         />
       </SettingsGroup>
 
+      <CustomShortcuts />
+
       <SettingsGroup>{groups.system.launch.map(mapEntry)}</SettingsGroup>
+
+      <SettingsGroup>{groups.system.audio.map(mapEntry)}</SettingsGroup>
 
       {/* Virtual Desktop */}
       <SettingsGroup>

@@ -274,6 +274,18 @@ session:
   sign_in_hint: Your browser will open so you can sign in securely.
   upgrade_to: Upgrade to
 shortcuts:
+  custom:
+    add: Add
+    args: Arguments
+    args_tip: Optional, given to the program when it opens.
+    description: Open any program, file or folder with your own keys.
+    keys: Keys
+    name: Name
+    no_links: Links can't be opened with a shortcut, choose a program, file or folder.
+    program: Program, file or folder
+    remove: Remove shortcut
+    title: Your Shortcuts
+    unnamed: New shortcut
   disabled_tooltip: The widget and its shortcuts are disabled
   duplicate_error: Conflicting shortcuts detected
   duplicate_error_hint: >-
@@ -284,6 +296,8 @@ shortcuts:
     Disable if you will implement your own shortcuts system using the Rustop
     Client
   labels:
+    audio_mute_microphone: Mute/Unmute Microphone
+    audio_next_output: Switch to Next Speakers
     create_new_workspace: Create new Workspace
     create_new_workspace_row: Create New Workspace Row
     destroy_current_workspace: Destroy Current Workspace

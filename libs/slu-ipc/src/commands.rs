@@ -47,6 +47,10 @@ pub enum AppCommand {
     Event(EventCli),
     /// Opens one of the everyday apps.
     Launch(LaunchCli),
+    /// Opens the program of one of the shortcuts made by the user.
+    LaunchCustom(LaunchCustomCli),
+    /// Mutes the microphone or changes where sound plays.
+    Audio(AudioCli),
     /// Toggle the global shortcuts pause state
     ToggleShortcutsPause,
     /// Gracefully closes Seelen UI.
@@ -82,6 +86,28 @@ pub enum LaunchTarget {
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, clap::Args)]
 pub struct LaunchCli {
     pub target: LaunchTarget,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, clap::Args)]
+pub struct LaunchCustomCli {
+    /// Id of the shortcut in the settings.
+    pub id: String,
+}
+
+// ===== Audio =====
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, clap::ValueEnum)]
+pub enum AudioAction {
+    /// Mutes or unmutes the microphone in use.
+    MuteMicrophone,
+    /// Plays sound on the next speakers or headphones.
+    NextOutput,
+}
+
+/// Mutes the microphone or changes where sound plays.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, clap::Args)]
+pub struct AudioCli {
+    pub action: AudioAction,
 }
 
 // ===== Debugger =====

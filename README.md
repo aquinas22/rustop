@@ -18,13 +18,16 @@ manager in Settings, then right-click the bar → Modules → Restore.
 | Win + E           | Files (ScholastiCommander, or Explorer)       |
 | Win + Shift + T   | Tasks (Rustytask, or Task Manager)            |
 | Win + W           | Close the window                              |
+| Win + Shift + M   | Mute the microphone                           |
+| Win + Shift + A   | Play sound on the next speakers               |
 | Alt + 1…0         | Go to a workspace                             |
 | Win + Shift + 1…0 | Send the window to a workspace                |
 | Alt + I J K L     | Move the focus (add Shift to move the window) |
 | Win + F / Win + M | Float the window / one window at a time       |
 | Win + P           | Tiling on and off                             |
 
-All but the system ones can be changed in Settings → Shortcuts.
+All but the system ones can be changed in Settings → Shortcuts, where you can also add your own for any program, file or
+folder.
 
 **Different from Seelen UI:** no usage pings to its servers, and no automatic updates, because those would install the
 original over this fork. New versions appear under Releases.

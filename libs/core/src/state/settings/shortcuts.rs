@@ -31,8 +31,36 @@ pub struct ResolvedShortcut {
     pub keys: Vec<String>,
 }
 
+/// A shortcut made by the user, that opens a program, file or folder.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+#[cfg_attr(all(feature = "gen-binds", not(feature = "salvo")), derive(ts_rs::TS))]
+#[serde(default, rename_all = "camelCase")]
+#[cfg_attr(all(feature = "gen-binds", not(feature = "salvo")), ts(export))]
+pub struct CustomShortcut {
+    pub id: String,
+    pub name: String,
+    pub keys: Vec<String>,
+    /// Path of a program, file or folder, or the name of a program Windows can find by itself.
+    pub program: String,
+    pub args: String,
+}
+
+impl CustomShortcut {
+    /// Web addresses and other links are not programs: they are never opened.
+    pub fn is_launchable(&self) -> bool {
+        let program = self.program.trim();
+        // the scheme of a link, a drive letter is a single character
+        let is_link = program
+            .split_once(':')
+            .is_some_and(|(scheme, _)| scheme.chars().count() > 1);
+        let is_link_file = program.to_lowercase().ends_with(".url");
+        !program.is_empty() && !is_link && !is_link_file
+    }
+}
+
 /// User-facing shortcut settings.
 /// - `enabled`: global on/off toggle.
+/// - `custom`: shortcuts made by the user, for their own programs.
 /// - `shortcuts`: key overrides for **system-level** shortcut declarations (`id -> keys`).
 ///   Widget shortcut overrides live inside each widget's `$shortcuts` in `SettingsByWidget`.
 #[derive(Debug, Clone, Serialize, Deserialize, JsonSchema)]
@@ -42,6 +70,7 @@ pub struct ResolvedShortcut {
 pub struct SluShortcutsSettings {
     pub enabled: bool,
     pub shortcuts: HashMap<String, Vec<String>>,
+    pub custom: Vec<CustomShortcut>,
 }
 
 impl Default for SluShortcutsSettings {
@@ -49,6 +78,7 @@ impl Default for SluShortcutsSettings {
         Self {
             enabled: true,
             shortcuts: HashMap::new(),
+            custom: Vec::new(),
         }
     }
 }
@@ -224,6 +254,20 @@ pub fn system_shortcut_declarations() -> Vec<SystemShortcutDeclaration> {
         cmd!["Win", "Shift", "T"]
     ));
 
+    // ---- Sound (user-configurable) ----
+    decls.push(decl!(
+        "audio-mute-microphone",
+        "t:shortcuts.labels.audio_mute_microphone",
+        cmd!["audio", "mute-microphone"],
+        cmd!["Win", "Shift", "M"]
+    ));
+    decls.push(decl!(
+        "audio-next-output",
+        "t:shortcuts.labels.audio_next_output",
+        cmd!["audio", "next-output"],
+        cmd!["Win", "Shift", "A"]
+    ));
+
     // ---- Misc (readonly) ----
     decls.push(decl!(
         "service-force-restart",
@@ -315,6 +359,17 @@ pub fn resolve_shortcuts(
         });
     }
 
+    // 3. Shortcuts of the user. Only the id travels: what to open is read from the settings.
+    for custom in &settings.shortcuts.custom {
+        if custom.keys.is_empty() || !custom.is_launchable() {
+            continue;
+        }
+        resolved.push(ResolvedShortcut {
+            command: cmd!["launch-custom", custom.id],
+            keys: custom.keys.clone(),
+        });
+    }
+
     // Detect duplicate key combinations across all resolved entries.
     let has_conflicts = {
         use std::collections::HashSet;
@@ -342,5 +397,71 @@ mod tests {
         let (resolved, has_conflicts) = resolve_shortcuts(&Settings::default(), &[]);
         assert!(!resolved.is_empty());
         assert!(!has_conflicts);
+    }
+
+    fn custom(program: &str, keys: &[&str]) -> CustomShortcut {
+        CustomShortcut {
+            id: "a1".to_string(),
+            program: program.to_string(),
+            keys: keys.iter().map(|k| k.to_string()).collect(),
+            ..Default::default()
+        }
+    }
+
+    fn resolve_custom(shortcut: CustomShortcut) -> (Vec<ResolvedShortcut>, bool) {
+        let mut settings = Settings::default();
+        settings.shortcuts.custom.push(shortcut);
+        let (mut resolved, has_conflicts) = resolve_shortcuts(&settings, &[]);
+        resolved.retain(|r| r.command[0] == "launch-custom");
+        (resolved, has_conflicts)
+    }
+
+    #[test]
+    fn custom_shortcuts_send_only_their_id() {
+        let (resolved, has_conflicts) =
+            resolve_custom(custom(r"C:\Tools\app.exe", &["Win", "Shift", "X"]));
+        assert_eq!(resolved.len(), 1);
+        assert_eq!(resolved[0].command, ["launch-custom", "a1"]);
+        assert!(!has_conflicts);
+    }
+
+    #[test]
+    fn custom_shortcuts_count_for_conflicts() {
+        let (_, has_conflicts) = resolve_custom(custom("notepad.exe", &["win", "e"]));
+        assert!(has_conflicts);
+    }
+
+    #[test]
+    fn unfinished_custom_shortcuts_are_left_out() {
+        assert!(resolve_custom(custom("notepad.exe", &[])).0.is_empty());
+        assert!(resolve_custom(custom("  ", &["Win", "X"])).0.is_empty());
+    }
+
+    #[test]
+    fn links_are_not_programs() {
+        for link in [
+            "https://example.com",
+            "HTTP:example.com",
+            "ms-settings:display",
+            r"C:\a\b.URL",
+        ] {
+            assert!(!custom(link, &[]).is_launchable(), "{link}");
+        }
+        for program in [
+            "notepad.exe",
+            r"C:\Tools\app.exe",
+            r"D:\Music",
+            r"\\server\share",
+        ] {
+            assert!(custom(program, &[]).is_launchable(), "{program}");
+        }
+    }
+
+    #[test]
+    fn settings_saved_before_custom_shortcuts_still_load() {
+        let old = r#"{"enabled":true,"shortcuts":{"launch-files":["Win","F"]}}"#;
+        let settings: SluShortcutsSettings = serde_json::from_str(old).unwrap();
+        assert!(settings.custom.is_empty());
+        assert_eq!(settings.shortcuts["launch-files"], ["Win", "F"]);
     }
 }

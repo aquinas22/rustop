@@ -1,8 +1,8 @@
 use std::path::{Path, PathBuf};
 
-use slu_ipc::commands::{LaunchCli, LaunchTarget};
+use slu_ipc::commands::{LaunchCli, LaunchCustomCli, LaunchTarget};
 
-use crate::{error::Result, platform::shell};
+use crate::{error::Result, platform::shell, state::FULL_STATE};
 
 pub fn process(command: LaunchCli) -> Result<()> {
     let home = env_dir("USERPROFILE");
@@ -12,6 +12,30 @@ pub fn process(command: LaunchCli) -> Result<()> {
         .unwrap_or_else(|| bundled_with_windows(command.target).to_owned());
 
     shell::execute(&program, None, home.as_deref(), false)
+}
+
+/// Opens what the user chose for one of their own shortcuts.
+pub fn process_custom(command: LaunchCustomCli) -> Result<()> {
+    let state = FULL_STATE.load();
+    let shortcut = state
+        .settings
+        .shortcuts
+        .custom
+        .iter()
+        .find(|shortcut| shortcut.id == command.id)
+        .ok_or("That shortcut is not in the settings")?;
+    if !shortcut.is_launchable() {
+        return Err("That shortcut has no program to open".into());
+    }
+
+    let args = shortcut.args.trim();
+    let home = env_dir("USERPROFILE");
+    shell::execute(
+        shortcut.program.trim(),
+        (!args.is_empty()).then_some(args),
+        home.as_deref(),
+        false,
+    )
 }
 
 fn env_dir(name: &str) -> Option<PathBuf> {

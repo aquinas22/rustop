@@ -1,3 +1,4 @@
+mod audio;
 mod debugger;
 mod launch;
 mod self_pipe;
@@ -105,6 +106,12 @@ pub async fn process_app_command(cmd: AppCommand) -> Result<Option<String>> {
         }
         AppCommand::Launch(command) => {
             launch::process(command)?;
+        }
+        AppCommand::LaunchCustom(command) => {
+            launch::process_custom(command)?;
+        }
+        AppCommand::Audio(command) => {
+            audio::process(command)?;
         }
         AppCommand::ToggleShortcutsPause => {
             shortcuts::toggle_pause()?;
