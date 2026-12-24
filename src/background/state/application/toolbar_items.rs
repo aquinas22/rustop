@@ -64,26 +64,26 @@ impl ToolbarItemsManager {
 fn initial_items() -> ToolbarState {
     ToolbarState {
         left: vec![
-            ToolbarItem2::Plugin("@seelen/tb-user-menu".into()),
+            ToolbarItem2::Plugin("@default/workspaces-numbered".into()),
             ToolbarItem2::Inline(Box::new(ToolbarItem {
-                template: "return \"|\"".into(),
+                scopes: HashSet::from(["FocusedApp".to_owned()]),
+                template: "return focusedApp.name ? \"|\" : \"\"".into(),
                 ..Default::default()
             })),
             ToolbarItem2::Plugin("@default/focused-app".into()),
-            ToolbarItem2::Inline(Box::new(ToolbarItem {
-                scopes: HashSet::from(["FocusedApp".to_owned()]),
-                template: "return focusedApp.title ? \"-\" : \"\"".into(),
-                ..Default::default()
-            })),
             ToolbarItem2::Plugin("@default/focused-app-title".into()),
         ],
-        center: vec![ToolbarItem2::Plugin("@seelen/tb-calendar-popup".into())],
+        center: vec![
+            ToolbarItem2::Plugin("@seelen/tb-calendar-popup".into()),
+            ToolbarItem2::Plugin("@seelen/tb-media-popup".into()),
+        ],
         right: vec![
+            ToolbarItem2::Plugin("@default/cpu-usage".into()),
+            ToolbarItem2::Plugin("@default/memory-usage".into()),
+            ToolbarItem2::Plugin("@default/gpu-usage".into()),
             ToolbarItem2::Plugin("@seelen/tb-system-tray".into()),
-            ToolbarItem2::Plugin("@seelen/tb-keyboard-selector".into()),
             ToolbarItem2::Plugin("@seelen/tb-bluetooth-popup".into()),
             ToolbarItem2::Plugin("@seelen/tb-network-popup".into()),
-            ToolbarItem2::Plugin("@seelen/tb-media-popup".into()),
             ToolbarItem2::Plugin("@default/power".into()),
             ToolbarItem2::Plugin("@seelen/tb-notifications".into()),
             ToolbarItem2::Plugin("@seelen/tb-quick-settings".into()),

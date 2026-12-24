@@ -1,0 +1,74 @@
+name: Seelen Omarchy Windows Build
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup
+        with:
+          rust-targets: x86_64-pc-windows-msvc
+          cache-key-prefix: omarchy-x64
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Frontend type-check and tests
+        run: |
+          npm run type-check
+          npm test
+
+      - name: Rust core tests
+        run: cargo test --locked -p seelen-core
+
+      - name: Build Hook DLL
+        run: cargo build --release --target x86_64-pc-windows-msvc -p sluhk
+
+      - name: Build Seelen Omarchy binary
+        run: npx tauri build --ci --verbose --no-bundle --target x86_64-pc-windows-msvc
+
+      - name: Bundle NSIS installer
+        run: npx tauri bundle --ci --verbose --target x86_64-pc-windows-msvc --bundles nsis --no-sign --no-binary-patching
+
+      - name: Package portable zip
+        shell: pwsh
+        run: |
+          $stage = "dist-portable"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "target/x86_64-pc-windows-msvc/release/*.exe" $stage/
+          Copy-Item "target/x86_64-pc-windows-msvc/release/*.dll" $stage/
+          Copy-Item -Recurse "target/x86_64-pc-windows-msvc/release/static" "$stage/static"
+          Compress-Archive -Path "$stage/*" -DestinationPath "Seelen-Omarchy-windows-x64-portable.zip" -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: seelen-omarchy-windows-x64
+          path: |
+            target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe
+            Seelen-Omarchy-windows-x64-portable.zip
+
+      - name: Publish omarchy-latest GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: pwsh
+        run: |
+          $nsis = Get-ChildItem "target/x86_64-pc-windows-msvc/release/bundle/nsis/*.exe" | Select-Object -First 1
+          $zip = Get-Item "Seelen-Omarchy-windows-x64-portable.zip"
+          $notes = "Seelen Omarchy (fork of Seelen UI with bundled Omarchy 3-island Waybar theme and BSP tiling window manager enabled out of the box)."
+          gh release delete omarchy-latest --yes 2>$null
+          gh release create omarchy-latest $nsis.FullName $zip.FullName --title "Seelen Omarchy (Latest)" --notes $notes --latest

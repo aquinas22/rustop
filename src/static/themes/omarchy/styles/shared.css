@@ -1,0 +1,27 @@
+/* Omarchy shared dark glass tokens & popovers */
+:root {
+  --omarchy-bg: rgba(20, 21, 30, 0.86);
+  --omarchy-bg-solid: #161722;
+  --omarchy-surface: rgba(30, 32, 46, 0.88);
+  --omarchy-surface-hover: rgba(46, 50, 72, 0.92);
+  --omarchy-border: rgba(205, 214, 244, 0.11);
+  --omarchy-border-strong: rgba(205, 214, 244, 0.18);
+  --omarchy-fg: #e2e8f6;
+  --omarchy-fg-muted: #9aa5ce;
+  --omarchy-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  --omarchy-font: "JetBrains Mono", "Cascadia Code", "Geist", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--omarchy-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.slu-std-popover {
+  background-color: var(--omarchy-bg);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--omarchy-border);
+  border-radius: 12px;
+  box-shadow: var(--omarchy-shadow);
+  color: var(--omarchy-fg);
+}

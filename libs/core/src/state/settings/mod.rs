@@ -67,8 +67,8 @@ impl Default for FancyToolbarSettings {
             enabled: true,
             shortcuts: None,
             item_size: 16,
-            padding: 8,
-            margin: 0,
+            padding: 7,
+            margin: 6,
             position: FancyToolbarSide::Top,
             hide_mode: HideMode::Never,
             delay_to_show: 100,
@@ -220,7 +220,7 @@ pub struct SeelenWegSettings {
 impl Default for SeelenWegSettings {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             shortcuts: None,
             mode: SeelenWegMode::MinContent,
             hide_mode: HideMode::OnOverlap,
@@ -340,7 +340,7 @@ impl Default for WmAnimations {
     fn default() -> Self {
         Self {
             enabled: true,
-            duration_ms: 200,
+            duration_ms: 150,
             ease_function: "EaseOut".into(),
         }
     }
@@ -351,7 +351,7 @@ impl Default for Border {
         Self {
             enabled: true,
             offset: 0.0,
-            width: 3.0,
+            width: 2.0,
         }
     }
 }
@@ -368,13 +368,13 @@ impl Default for FloatingWindowSettings {
 impl Default for WindowManagerSettings {
     fn default() -> Self {
         Self {
-            enabled: false,
+            enabled: true,
             shortcuts: None,
-            auto_stacking_by_category: true,
+            auto_stacking_by_category: false,
             border: Border::default(),
             resize_delta: 10.0,
-            workspace_gap: 10,
-            workspace_padding: 10,
+            workspace_gap: 8,
+            workspace_padding: 8,
             workspace_margin: Rect::default(),
             floating: FloatingWindowSettings::default(),
             layout: "@default/wm-bspwm".into(),
@@ -427,7 +427,7 @@ pub struct SeelenWallSettings {
 impl Default for SeelenWallSettings {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             shortcuts: None,
             interval: 300, // 5min
             randomize: false,
@@ -559,12 +559,12 @@ impl Default for Settings {
             shortcuts: SluShortcutsSettings::default(),
             drpc: false,
             old_active_themes: Vec::new(),
-            active_themes: vec!["@default/theme".into()],
+            active_themes: vec!["@default/theme".into(), "@seelen/omarchy".into()],
             active_icon_packs: vec!["@system/icon-pack".into()],
             monitors_v3: HashMap::new(),
             dev_tools: false,
             language: Self::get_app_language(),
-            date_format: "ddd D MMM, hh:mm A".to_owned(),
+            date_format: "ddd D MMM  h:mm A".to_owned(),
             start_of_week: StartOfWeek::default(),
             updater: UpdaterSettings::default(),
             by_widget: SettingsByWidget::default(),
@@ -573,12 +573,12 @@ impl Default for Settings {
             wallpaper_collections: Vec::new(),
             hardware_acceleration: true,
             unstable_optimizations: false,
-            polling_interval: 3,
+            polling_interval: 2,
             streaming_mode: false,
             backup_sync_enabled: true,
             suspend_on_game_mode: false,
             unlock_shortcuts: false,
-            season_events: true,
+            season_events: false,
         }
     }
 }

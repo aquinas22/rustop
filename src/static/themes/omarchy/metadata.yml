@@ -1,0 +1,15 @@
+id: "@seelen/omarchy"
+metadata:
+  displayName: !extend i18n/display_name.yml
+  description: !extend i18n/description.yml
+  tags:
+    - toolbar
+    - window-manager
+    - weg
+styles:
+  "@seelen/fancy-toolbar": !include styles/toolbar.css
+  "@seelen/window-manager": !include styles/window-manager.css
+  "@seelen/weg": !include styles/weg.css
+  "@seelen/task-switcher": !include styles/task-switcher.css
+  "@seelen/notifications": !include styles/notifications.css
+sharedStyles: !include styles/shared.css

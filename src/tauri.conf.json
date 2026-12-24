@@ -32,14 +32,14 @@
   },
   "bundle": {
     "active": true,
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "publisher": "Seelen",
     "category": "Utility",
     "copyright": "Copyright © 2024",
     "shortDescription": "Seelen UI",
     "longDescription": "Seelen UI Fully Customizable Desktop Environment for Windows",
     "licenseFile": "../LICENSE",
-    "homepage": "https://github.com/eythaann/Seelen-UI",
+    "homepage": "https://github.com/aquinas22/seelen-omarchy",
     "resources": {
       "static": "static"
     },
